@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "user-agent",
+          "operation": "set",
+          "value": "Mozilla/5.0 (PlayStation; PlayStation 5) AppleWebKit/537.73 (KHTML, like Gecko)"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "*youtube.com/tv*",
+      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest", "script", "stylesheet"]
+    }
+  }
+]

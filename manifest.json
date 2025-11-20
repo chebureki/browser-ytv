@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Browser YTV",
+  "version": "1.0.0",
+  "description": "YouTube TV in your browser, because this should just work",
+  
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  
+  "host_permissions": [
+    "https://youtube.com/tv*",
+    "https://www.youtube.com/tv*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://youtube.com/tv*",
+        "https://www.youtube.com/tv*"
+      ],
+      "js": ["src/inject_uri_params.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://youtube.com/tv*",
+        "https://www.youtube.com/tv*"
+      ],
+      "js": ["src/hq_thumbnails.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "user_agent_override",
+      "enabled": true,
+      "path": "useragent.json"
+    }]
+  }
+}
