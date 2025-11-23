@@ -6,9 +6,12 @@
   
   "permissions": [
     "storage",
-    "declarativeNetRequest"
+    "declarativeNetRequest",
+    "tabs"
   ],
-  
+  "background": {
+    "service_worker": "src/background.js"
+  },
   "host_permissions": [
     "https://youtube.com/tv*",
     "https://www.youtube.com/tv*"
@@ -20,6 +23,23 @@
         "https://www.youtube.com/tv*"
       ],
       "js": ["src/inject_uri_params.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://youtube.com/tv*",
+        "https://www.youtube.com/tv*"
+      ],
+      "js": ["src/fix_exit.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://youtube.com/tv*",
+        "https://www.youtube.com/tv*"
+      ],
+      "js": ["src/fix_exit_bridge.js"],
       "run_at": "document_start"
     },
     {
